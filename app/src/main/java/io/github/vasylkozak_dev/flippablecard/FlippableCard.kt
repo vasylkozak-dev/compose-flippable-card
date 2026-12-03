@@ -7,18 +7,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 @Composable
 fun FlippableCard(
     front: @Composable () -> Unit,
-    back: @Composable () -> Unit
+    back: @Composable () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     var isFlipped by remember { mutableStateOf(false) }
 
     Box(
-        modifier = Modifier
-            .clickable { isFlipped = !isFlipped }
+        modifier = modifier
+            .clickable { isFlipped = !isFlipped },
+        contentAlignment = Alignment.Center
     ) {
         if (isFlipped) {
             back()
